@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Cart</title>
+    <link rel="stylesheet" href="cart.css">
+</head>
+<body>
+
+<header>
+    <h1>Your Cart</h1>
+    <button class="all_btn_css" onclick="goBack()">← Continue Shopping</button>
+</header>
+
+<div class="cart-container">
+    <table id="cartTable">
+        <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Total</th>
+            <th>Action</th>
+        </tr>
+    </table>
+
+    <h2 id="grandTotal"></h2>
+    <button class="pay-btn" onclick="goToCheckout()">Proceed to Payment</button>
+</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let table = document.getElementById("cartTable");
+let grandTotal = 0;
+
+function loadCart() {
+    cart.forEach((item, index) => {
+        let row = table.insertRow();
+        row.innerHTML = `
+            <td>${item.name}</td>
+            <td>Rs ${item.price}</td>
+            <td>
+                <button class="all_btn_css" onclick="changeQty(${index}, -1)">-</button>
+                ${item.qty}
+                <button class="all_btn_css" onclick="changeQty(${index}, 1)">+</button>
+            </td>
+            <td>Rs ${item.price * item.qty}</td>
+            <td><button class="all_btn_css"onclick="removeItem(${index})">Remove</button></td>
+        `;
+        grandTotal += item.price * item.qty;
+    });
+
+    document.getElementById("grandTotal").innerText =
+        "Total Payment: Rs " + grandTotal;
+}
+
+function changeQty(index, change) {
+    cart[index].qty += change;
+    if (cart[index].qty < 1) cart[index].qty = 1;
+    saveAndReload();
+}
+
+function removeItem(index) {
+    cart.splice(index, 1);
+    saveAndReload();
+}
+
+function saveAndReload() {
+    localStorage.setItem("cart", JSON.stringify(cart));
+    location.reload();
+}
+
+function goBack() {
+    window.location.href = "CategoriesPage.html";
+}
+
+function goToCheckout() {
+    window.location.href = "checkout.html";
+}
+
+loadCart();
+</script>
+
+</body>
+</html>

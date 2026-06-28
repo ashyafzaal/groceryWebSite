@@ -1,0 +1,56 @@
+body {
+    font-family: Poppins, sans-serif;
+    background: white;
+}
+
+header {
+    background: #4aeeeb;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.all_btn_css{
+    background-color: #4aeeeb;
+    color: black;
+}
+
+.cart-container {
+    padding: 40px;
+}
+
+table {
+    width: 100%;
+    background: black;
+    color: #4aeeeb;
+    border-collapse: collapse;
+}
+
+td {
+    padding: 15px;
+    border-bottom: 1px solid black;
+    text-align: center;
+}
+
+th{
+    padding: 15px;
+    border-bottom: 1px solid black;
+    text-align: center;
+    color: black;
+    background-color: #4aeeeb;
+}
+
+button {
+    padding: 6px 12px;
+    cursor: pointer;
+}
+
+.pay-btn {
+    margin-top: 20px;
+    padding: 12px 30px;
+    background: black;
+    color: #4aeeeb;
+    font-size: 18px;
+    border: none;
+}

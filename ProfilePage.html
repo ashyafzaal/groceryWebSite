@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Profile</title>
+    <style>
+*{
+    margin:0; padding:0; box-sizing:border-box; font-family:Poppins,sans-serif;
+}
+body{
+    background:#f5f5f5; display:flex; justify-content:center; align-items:center; min-height:100vh;
+}
+header {
+    width: 100%;
+    padding: 18px 45px;
+    background: #4aeeeb;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: black;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: black;
+    font-weight: 600;
+    margin-left: 35px;
+    font-size: 17px;
+}
+
+.profile-container{
+    background:white; margin-top:120px; width:550px; border-radius:15px; box-shadow:0 10px 25px rgba(0,0,0,0.2); overflow:hidden;
+}
+.profile-header{
+    background:#4aeeeb; color:black; padding:30px; text-align:center;
+}
+.profile-header h2{
+    margin-bottom:10px; font-size:24px;
+}
+.profile-header img{
+    width:100px; height:100px; border-radius:50%; border:4px solid black; object-fit:cover;
+}
+.profile-body{
+    padding:30px;
+}
+.profile-body h3{
+    margin-bottom:5px; color:black;
+}
+.profile-body p{
+    margin-bottom:15px; font-size:16px; color:#333;
+}
+.orders{
+    margin-top:20px;
+}
+.order-item{
+    border:1px solid #4aeeeb; border-radius:8px; padding:10px; margin-bottom:10px; background:#f0f0f0;
+}
+.edit-btn, 
+.logout-btn{
+    display:block; width:100%; padding:12px; margin-top:10px; border:none; border-radius:10px; cursor:pointer; font-size:16px; transition:0.3s;
+}
+.edit-btn{
+    background:black; color:#4aeeeb;
+}
+.edit-btn:hover{
+    background:#4aeeeb; color:black; border:2px solid black;
+}
+.logout-btn{
+    background:red; color:white;
+}
+.logout-btn:hover{
+    opacity:0.8;
+}
+.no-orders{
+    text-align:center; color:#555; font-style:italic; margin-top:10px;
+}
+    </style>
+</head>
+<body>
+    <header>
+    <div class="logo"><b>GROCERY MART</b></div>
+
+    <nav class="navbar">
+        <a href="HomePage.html">Home</a>
+        <a href="#"><b>Profile</b></a>
+        <a href="CategoriesPage.html">Categories</a>
+  
+    </nav>
+</header>
+
+
+<div class="profile-container">
+    <div class="profile-header">
+        <img src="https://i.pinimg.com/1200x/4d/d2/51/4dd2518a90f8454e72b954f7755cd342.jpg" alt="User Avatar" id="profilePic">
+        <h2 id="username">User Name</h2>
+    </div>
+    <div class="profile-body">
+        <h3>Email:</h3>
+        <p id="email">user@example.com</p>
+
+        <h3>Password:</h3>
+        <p id="password">*******</p>
+
+        <button class="edit-btn" onclick="editProfile()">Edit Profile</button>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+
+        <div class="orders">
+            <h3>Order Details:</h3>
+            <div id="orderList"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+let currentUser = JSON.parse(localStorage.getItem("currentUser"));
+if(!currentUser){
+    alert("No user found. Please login first!");
+    window.location.href = "LoginScreen.html";
+} else {
+    document.getElementById("username").textContent = currentUser.username;
+    document.getElementById("email").textContent = currentUser.email;
+    document.getElementById("password").textContent = "*".repeat(currentUser.password.length);
+}
+
+// Display user orders
+let allOrders = JSON.parse(localStorage.getItem("orders")) || [];
+let userOrders = allOrders.filter(order => order.email.toLowerCase() === currentUser.email.toLowerCase());
+const orderList = document.getElementById("orderList");
+
+if(userOrders.length === 0){
+    orderList.innerHTML = `<p class="no-orders">No orders placed yet.</p>`;
+} else {
+    userOrders.forEach((order,index)=>{
+        orderList.innerHTML += `
+        <div class="order-item">
+            <strong>Order #${index+1}</strong><br>
+            Name: ${order.fullName}<br>
+            Phone: ${order.phoneNumber}<br>
+            Address: ${order.address}<br>
+            Payment: ${order.paymentMethod}<br>
+            <strong>Items:</strong> ${order.items}<br>
+            <strong>Total Bill:</strong> Rs.${order.total}
+        </div>`;
+    });
+}
+
+// Edit Profile
+function editProfile(){
+    let newName = prompt("Enter new username:", currentUser.username);
+    let newPassword = prompt("Enter new password:", currentUser.password);
+    if(newName) currentUser.username = newName;
+    if(newPassword) currentUser.password = newPassword;
+
+    // Update users array
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+    let index = users.findIndex(u => u.email === currentUser.email);
+    if(index !== -1){
+        users[index] = currentUser;
+        localStorage.setItem("users", JSON.stringify(users));
+    }
+
+    // Update currentUser
+    localStorage.setItem("currentUser", JSON.stringify(currentUser));
+
+    alert("Profile updated successfully!");
+    location.reload();
+}
+
+// Logout
+function logout(){
+    localStorage.removeItem("currentUser");
+    alert("Logged out successfully!");
+    window.location.href = "HomePage.html";
+}
+</script>
+
+</body>
+</html>

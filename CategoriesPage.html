@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Grocery Mart</title>
+    <link rel="stylesheet" href="Category.css">
+</head>
+<body>
+
+<header>
+    <div class="logo"><b>GROCERY MART</b></div>
+    <nav class="navbar">
+        <a href="HomePage.html">Home</a>
+        <a href="#"><b>Categories</b></a>
+        <a href="HomePage.html">About</a>
+        <a href="HomePage.html">Contact</a>
+        <button class="nav-btn login-btn" onclick="window.location.href='LoginScreen.html'">Login</button>
+        <button class="nav-btn shop-btn" onclick="openCart()">Cart</button>
+    </nav>
+</header>
+
+<!-- ===================== BAKERY & DAIRY ===================== -->
+<h2>Bakery & Dairy</h2>
+<div class="product-grid">
+    <div class="product-card"><img src="https://i.pinimg.com/736x/e1/fe/b4/e1feb42f72cc526b521cbb91bc77514a.jpg"><h3>Bread</h3><p>Rs 100</p><button onclick="addToCart('Bread',100)">Add to Cart</button></div>
+    <div class="product-card"><img src="https://i.pinimg.com/736x/30/55/ef/3055efd9be85f6fda8439b1892c93f98.jpg"><h3>Milk</h3><p>Rs 170</p><button onclick="addToCart('Milk',170)">Add to Cart</button></div>
+    <div class="product-card"><img src="https://i.pinimg.com/736x/d0/40/a0/d040a01021f7138d79c6644d286b4419.jpg"><h3>Cheese</h3><p>Rs 500</p><button onclick="addToCart('Cheese',500)">Add to Cart</button></div>
+    <div class="product-card"><img src="https://i.pinimg.com/1200x/6b/f4/db/6bf4db248bcb15291420ee557151bc8a.jpg"><h3>Butter</h3><p>Rs 300</p><button onclick="addToCart('Butter',300)">Add to Cart</button></div>
+</div>
+<br><br><br>
+
+<!-- ===================== SNACKS & DRINKS ===================== -->
+<h2>Snacks & Drinks</h2>
+<div class="product-grid">
+    <div class="product-card"><img src="https://i.pinimg.com/736x/2c/49/16/2c4916c9142404490fc8c5d33dcf67c6.jpg"><h3>Chocolates</h3><p>Rs 100</p><button onclick="addToCart('Chocolates',100)">Add to Cart</button></div>
+    <div class="product-card"><img src="https://i.pinimg.com/1200x/26/ca/f0/26caf0abe3914cfe3c1d65f065a68c05.jpg"><h3>Cookies</h3><p>Rs 150</p><button onclick="addToCart('Cookies',150)">Add to Cart</button></div>
+    <div class="product-card"><img src="https://i.pinimg.com/736x/a3/2c/be/a32cbe0fbf478ad276f189643ff96009.jpg"><h3>Coffee</h3><p>Rs 1200</p><button onclick="addToCart('Coffee',1200)">Add to Cart</button></div>
+    <div class="product-card"><img src="https://i.pinimg.com/1200x/d6/2a/1d/d62a1d2ad3f03a84801e191b07c25313.jpg"><h3>Juices</h3><p>Rs 150</p><button onclick="addToCart('Juices',150)">Add to Cart</button></div>
+</div>
+<br><br><br>
+<!-- ===================== GRAINS & PULSES ===================== -->
+<h2>Grains & Pulses</h2>
+<div class="product-grid">
+    <div class="product-card"><img src="https://i.pinimg.com/736x/aa/17/ff/aa17ff303c9e66cf42512319dab79248.jpg"><h3>Rice</h3><p>Rs 250</p><button onclick="addToCart('Rice',250)">Add to Cart</button></div>
+    <div class="product-card"><img src="https://i.pinimg.com/736x/a5/1b/87/a51b870a3a4ee4ed4a139402217aab6e.jpg"><h3>Flour</h3><p>Rs 140</p><button onclick="addToCart('Flour',140)">Add to Cart</button></div>
+    <div class="product-card"><img src="https://i.pinimg.com/736x/8c/fc/1c/8cfc1cafef8b2b2265ea623ab8b47e21.jpg"><h3>Lentils</h3><p>Rs 250</p><button onclick="addToCart('Lentils',250)">Add to Cart</button></div>
+    <div class="product-card"><img src="https://i.pinimg.com/1200x/85/ad/69/85ad69bf99e3befef692d093b84ed068.jpg"><h3>Corn Flour</h3><p>Rs 150</p><button onclick="addToCart('Corn Flour',150)">Add to Cart</button></div>
+</div>
+<br><br><br>
+
+
+<!-- ===================== Oil & Ghee ===================== -->
+<h2>Oil & Ghee</h2>
+<div class="product-grid">
+    <div class="product-card"><img src="https://i.pinimg.com/736x/8a/db/ec/8adbec9481b68c9c00d19ca6f71cc179.jpg"><h3>Cooking Oil</h3><p>Rs 550</p><button onclick="addToCart('Cooking',550)">Add to Cart</button></div>
+    <div class="product-card"><img src="https://i.pinimg.com/736x/0a/c0/a8/0ac0a8f721cc279ed09cb6ca47e1bacb.jpg"><h3>Olive Oil</h3><p>Rs 900</p><button onclick="addToCart('Olive',900)">Add to Cart</button></div>
+    <div class="product-card"><img src="https://i.pinimg.com/736x/93/67/33/93673319680aeb446a5383300cc0642c.jpg"><h3>Sunflower Oil</h3><p>Rs 580</p><button onclick="addToCart('Sunflower',580)">Add to Cart</button></div>
+    <div class="product-card"><img src="https://i.pinimg.com/736x/01/86/0b/01860bed77928504ae00e2def667bcde.jpg"><h3>Ghee</h3><p>Rs 600</p><button onclick="addToCart('Ghee',600)">Add to Cart</button></div>
+</div>
+<br><br><br>
+
+
+<!-- ===================== Sauces ===================== -->
+<h2>Sauces</h2>
+<div class="product-grid">
+    <div class="product-card"><img src="https://i.pinimg.com/1200x/75/19/9f/75199f1d7dc6674be064c1d43548f69d.jpg"><h3>Tomato Ketchup</h3><p>Rs 150</p><button onclick="addToCart('Tomato',150)">Add to Cart</button></div>
+    <div class="product-card"><img src="https://i.pinimg.com/1200x/bf/6e/7a/bf6e7a62e4a579c43f0dc60914787be4.jpg"><h3>Mayonnaise</h3><p>Rs 200</p><button onclick="addToCart('Mayonnaise',200)">Add to Cart</button></div>
+    <div class="product-card"><img src="https://i.pinimg.com/1200x/06/8b/e9/068be9948794d63c3295d8dbb7b7eef6.jpg"><h3>Mustard Sauce</h3><p>Rs 180</p><button onclick="addToCart('Mustard',180)">Add to Cart</button></div>
+    <div class="product-card"><img src="https://i.pinimg.com/736x/9f/4e/97/9f4e977143ab034e777f1b2323189d19.jpg"><h3>Soy Sauce</h3><p>Rs 150</p><button onclick="addToCart('Soy',150)">Add to Cart</button></div>
+</div>
+<br><br><br>
+
+<!-- ===================== Spices & Masala ===================== -->
+<h2>Spices & Masala</h2>
+<div class="product-grid">
+    <div class="product-card"><img src="https://i.pinimg.com/1200x/f5/2e/76/f52e76ee21e592f8769da783c1e63d8a.jpg"><h3>Red Chili Powder</h3><p>Rs 250</p><button onclick="addToCart('Chili',250)">Add to Cart</button></div>
+    <div class="product-card"><img src="https://i.pinimg.com/1200x/99/3f/77/993f774f8f80e066ebfcb6ec659c523c.jpg"><h3>Garam Masala</h3><p>Rs 250</p><button onclick="addToCart('Masala',250)">Add to Cart</button></div>
+    <div class="product-card"><img src="https://i.pinimg.com/1200x/48/12/57/481257ed0b7493f9f97e77bb3dd7e277.jpg"><h3>Black Pepper</h3><p>Rs 350</p><button onclick="addToCart('Pepper',350)">Add to Cart</button></div>
+    <div class="product-card"><img src="https://i.pinimg.com/736x/ec/bd/83/ecbd831498ca5c960f70ba446082e329.jpg"><h3>Salt</Slot></h3><p>Rs 50</p><button onclick="addToCart('Salt',50)">Add to Cart</button></div>
+</div>
+<br><br><br>
+
+<!-- ===================== CART POPUP ===================== -->
+<div id="cartPopup">
+    <h2>Your Cart</h2>
+    <div id="cartItems"></div>
+    <h3 id="cartTotal"></h3>
+    <button onclick="closeCart()">Close</button>
+</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function addToCart(name, price) {
+    let item = cart.find(p => p.name === name);
+
+    if (item) {
+        item.qty += 1;
+    } else {
+        cart.push({ name: name, price: price, qty: 1 });
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert(name + " added to cart");
+}
+
+function openCart() {
+    window.location.href = "cart.html";
+}
+</script>
+
+
+</body>
+</html>

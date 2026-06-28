@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SignUp Screen</title>
+    <style>
+        body {
+            background-image: url("https://i.pinimg.com/1200x/e0/fa/1d/e0fa1d81201e48d5b838e38155ec0224.jpg");
+            background-repeat: no-repeat;
+            background-position: center;  
+            background-attachment: fixed; 
+            background-size: cover;
+            height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+        h1{
+            text-align: left;
+            padding-top: 52px;
+            padding-left: 100px;
+        }
+
+        input{
+           width: 220px;
+	       height: 30px;
+	       border: 1.6px solid black;
+	       border-radius: 3px;
+           margin-left: 100px;
+           margin-top: -12px;
+        }  
+
+        p.username, p.email, p.new_password, p.confirm_password{
+            font-size: 20px;
+            margin-top: 5px;
+            padding-left: 100px;
+        }
+
+        button {
+            width: 220px;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 20px;
+            background-color: black;
+            color: white;
+            font-size: 12px;
+            text-align: center;
+            margin-left: 100px;
+            cursor: pointer;
+        }
+
+        ul{
+            display: flex;
+            list-style: none;
+            margin-left: 64px;
+            margin-top: 10px;
+        }
+
+        li{
+            padding: 2px;
+            font-size: 15px;
+        }
+
+        a{
+            text-decoration:none;
+            color: black;
+        }
+    </style>
+</head>
+<body>
+    <form action="signup.php" method="POST" id="signupForm">
+        <h1>Welcome To Grocery List Maker!</h1>
+        <p class="username">User Name :</p> 
+        <input type="text" name="username" id="username" placeholder="Abc Xyz" required><br><br>
+        <p class="email">Email :</p> 
+        <input type="email" name="email" id="email" placeholder="example@gmail.com" required><br><br>
+        <p class="new_password">New Password :</p> 
+        <input type="Password" name="password" id="password" placeholder="123&$abc" required><br><br>
+        <p class="confirm_password">Confirm Password :</p> 
+        <input type="Password" name="confirm_password" id="confirmPassword" placeholder="123&$abc" required><br><br>
+        <button type="submit" name="signup">SignUp</button><br>
+        <ul>
+            <li><b>Already Have an Account?</b></a></li>
+            <li><a href="LoginScreen.html">Login</a></li>
+        </ul>
+    </form>
+
+<script>
+document.getElementById("signupForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const username = document.getElementById("username").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    if(password !== confirmPassword){
+        alert("Passwords do not match!");
+        return;
+    }
+
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    if(users.find(u => u.email.toLowerCase() === email.toLowerCase())){
+        alert("Email already registered!");
+        return;
+    }
+
+    let newUser = {username, email, password};
+    users.push(newUser);
+    localStorage.setItem("users", JSON.stringify(users));
+
+    // Set current logged-in user
+    localStorage.setItem("currentUser", JSON.stringify(newUser));
+
+    alert("User registered successfully!");
+    window.location.href = "ProfilePage.html";
+});
+</script>
+</body>
+</html>

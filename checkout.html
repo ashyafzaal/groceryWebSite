@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout</title>
+    <style>
+        *{margin:0; padding:0; box-sizing:border-box; font-family:Poppins,sans-serif;}
+        body{background:white; display:flex; justify-content:center; align-items:center; min-height:100vh;}
+        .checkout-box{background:#4aeeeb; width:420px; padding:30px; border-radius:15px; box-shadow:0 10px 25px rgba(0,0,0,0.2);}
+        h2{text-align:center; margin-bottom:25px; color:black;}
+        label{font-weight:600; color:black; margin-bottom:5px; display:block;}
+        input, select{width:100%; padding:12px; margin-bottom:18px; border-radius:8px; border:2px solid black; font-size:15px;}
+        input:focus, select:focus{outline:none; border-color:black;}
+        .pay-btn{width:100%; padding:14px; background:black; color:#4aeeeb; font-size:18px; font-weight:600; border:none; border-radius:10px; cursor:pointer; transition:0.3s;}
+        .note{text-align:center; margin-top:15px; font-size:13px; color:#555;}
+    </style>
+</head>
+<body>
+
+<div class="checkout-box">
+    <h2>Checkout</h2>
+    <form action="checkout.php" method="POST" id="checkoutForm">
+        <label>Email</label>
+        <input type="email" id="email" placeholder="Enter your registered email" required>
+
+        <label>Full Name</label>
+        <input type="text" name="fullName" id="fullName" placeholder="Enter your name" required>
+
+        <label>Phone Number</label>
+        <input type="tel" name="phoneNumber" id="phoneNumber" placeholder="03XXXXXXXXX" pattern="[0-9]{11}" required>
+
+        <label>Delivery Address</label>
+        <input type="text" name="address" id="address" placeholder="House no, Street, City" required>
+
+        <label>Payment Method</label>
+        <select id="paymentMethod" required>
+            <option value="">Select</option>
+            <option>Cash on Delivery</option>
+            <option>Card Payment</option>
+        </select>
+        <input type="hidden" name="cart" id="cartData">
+        <button class="pay-btn" name="checkout" type="submit">Place Order</button>
+        <p class="note">Secure & trusted checkout</p>
+    </form>
+</div>
+
+<script>
+document.getElementById('cartData').value = localStorage.getItem('cart');
+document.getElementById("checkoutForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+    const name = document.getElementById("fullName").value.trim();
+    const phone = document.getElementById("phoneNumber").value.trim();
+    const address = document.getElementById("address").value.trim();
+    const payment = document.getElementById("paymentMethod").value;
+
+    if(!email || !name || !phone || !address || !payment){
+        alert("Please fill all the fields correctly!");
+        return;
+    }
+
+    // Check if user exists
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+    let user = users.find(u => u.email.toLowerCase() === email.toLowerCase());
+    if(!user){
+        alert("Email not registered. Please signup first!");
+        window.location.href = "SignUpScreen.html";
+        return;
+    }
+
+    // Get cart items
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    if(cart.length === 0){
+        alert("Your cart is empty!");
+        return;
+    }
+
+    // Prepare items list and calculate total
+    let itemsList = "";
+    let totalBill = 0;
+    cart.forEach(item=>{
+        const qty = item.quantity || 1;
+        const price = item.price || 0;
+        itemsList += `${item.name} x ${qty}, `;
+        totalBill += price * qty;
+    });
+    itemsList = itemsList.slice(0,-2); // remove last comma
+
+    // Save order to localStorage
+    let orders = JSON.parse(localStorage.getItem("orders")) || [];
+    orders.push({
+        email: email,
+        fullName: name,
+        phoneNumber: phone,
+        address: address,
+        paymentMethod: payment,
+        items: itemsList,
+        total: totalBill
+    });
+    localStorage.setItem("orders", JSON.stringify(orders));
+
+    alert(`Order placed successfully!\nItems: ${itemsList}\nTotal Bill: Rs.${totalBill}`);
+    localStorage.removeItem("cart");
+    window.location.href = "ProfilePage.html"; // go to profile page
+});
+</script>
+
+</body>
+</html>
